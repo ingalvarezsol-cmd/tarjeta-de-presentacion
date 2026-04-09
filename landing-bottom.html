@@ -1,0 +1,667 @@
+<style>
+  /* ===== LANDING BOTTOM — prefijo lnd2- ===== */
+  .lnd2-section {
+    background: #0a0a0a;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lnd2-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Títulos de sección ── */
+  .lnd2-section-label {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00ffc8;
+    margin-bottom: 16px;
+  }
+
+  .lnd2-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+
+  .lnd2-section-title span {
+    background: linear-gradient(90deg, #00ffc8, #00c8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lnd2-section-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 0 auto 60px;
+  }
+
+  .lnd2-text-center { text-align: center; }
+
+  /* ───────────────────────────────────────────
+     SECCIÓN 4 — BENEFICIOS
+  ─────────────────────────────────────────── */
+  .lnd2-benefits {
+    background: #0a0a0a;
+  }
+
+  .lnd2-benefits::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(138,43,226,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 35% at 10% 60%, rgba(0,255,200,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .lnd2-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+  }
+
+  .lnd2-benefit-card {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border: 1px solid rgba(0,255,200,0.12);
+    border-radius: 20px;
+    padding: 36px 28px;
+    box-shadow: 0 0 40px rgba(0,255,200,0.05), 0 20px 60px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lnd2-benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ffc8, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .lnd2-benefit-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,255,200,0.35);
+    box-shadow: 0 0 60px rgba(0,255,200,0.12), 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  .lnd2-benefit-card:hover::before {
+    opacity: 1;
+  }
+
+  .lnd2-benefit-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .lnd2-benefit-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 10px;
+  }
+
+  .lnd2-benefit-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ───────────────────────────────────────────
+     SECCIÓN 5 — TESTIMONIOS
+  ─────────────────────────────────────────── */
+  .lnd2-testimonials {
+    background: #0a0a0a;
+  }
+
+  .lnd2-testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 0%, rgba(0,200,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .lnd2-testi-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffc8, #8a2be2);
+    border-radius: 99px;
+    margin: 0 auto 20px;
+  }
+
+  .lnd2-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .lnd2-testi-card {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border: 1px solid rgba(0,255,200,0.1);
+    border-radius: 20px;
+    padding: 36px 30px 30px;
+    box-shadow: 0 0 40px rgba(0,255,200,0.05), 0 20px 60px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .lnd2-testi-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,255,200,0.25);
+  }
+
+  .lnd2-quote-mark {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 72px;
+    line-height: 1;
+    color: rgba(0,255,200,0.08);
+    font-family: Georgia, serif;
+    font-weight: 900;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lnd2-stars {
+    color: #00ffc8;
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .lnd2-testi-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+    font-style: italic;
+    margin: 0;
+    flex: 1;
+  }
+
+  .lnd2-testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lnd2-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ffc8, #00c8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0a0a0a;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(0,255,200,0.35);
+  }
+
+  .lnd2-author-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 3px;
+  }
+
+  .lnd2-author-city {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin: 0;
+  }
+
+  /* ───────────────────────────────────────────
+     SECCIÓN 6 — CTA FINAL
+  ─────────────────────────────────────────── */
+  .lnd2-cta {
+    padding: 120px 20px 100px;
+    position: relative;
+    background: linear-gradient(180deg, #0a0a0a 0%, #0e0b1e 50%, #0a0a0a 100%);
+    overflow: hidden;
+  }
+
+  .lnd2-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,255,200,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(138,43,226,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, rgba(0,200,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Partículas decorativas */
+  .lnd2-cta::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,255,200,0.08) 30%, rgba(138,43,226,0.08) 70%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .lnd2-cta-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(30px, 6vw, 54px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+
+  .lnd2-cta-headline span {
+    background: linear-gradient(90deg, #00ffc8, #00c8ff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Línea animada bajo el headline */
+  .lnd2-headline-line {
+    display: block;
+    width: 180px;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffc8, #8a2be2);
+    border-radius: 99px;
+    margin: 14px auto 28px;
+    background-size: 200% 100%;
+    animation: lnd2-shimmer 2.5s linear infinite;
+  }
+
+  @keyframes lnd2-shimmer {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  .lnd2-cta-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.62);
+    max-width: 500px;
+    margin: 0 auto 56px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* Cards de precio */
+  .lnd2-pricing-wrap {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+
+  .lnd2-price-card {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border: 1px solid rgba(0,255,200,0.15);
+    border-radius: 22px;
+    padding: 36px 40px;
+    min-width: 220px;
+    box-shadow: 0 0 40px rgba(0,255,200,0.05), 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .lnd2-price-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,255,200,0.35);
+    box-shadow: 0 0 60px rgba(0,255,200,0.12), 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  .lnd2-price-card.lnd2-featured {
+    border-color: rgba(0,255,200,0.4);
+    box-shadow: 0 0 50px rgba(0,255,200,0.1), 0 25px 70px rgba(0,0,0,0.55);
+  }
+
+  .lnd2-price-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #00ffc8, #00c8ff);
+    color: #0a0a0a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 99px;
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,255,200,0.35);
+  }
+
+  .lnd2-price-plan {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin: 0 0 14px;
+  }
+
+  .lnd2-price-amount {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin: 0 0 4px;
+  }
+
+  .lnd2-price-amount sup {
+    font-size: 22px;
+    font-weight: 700;
+    vertical-align: super;
+    color: #00ffc8;
+  }
+
+  .lnd2-price-period {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin: 0;
+  }
+
+  .lnd2-price-sep {
+    width: 40px;
+    height: 1px;
+    background: rgba(0,255,200,0.2);
+    margin: 20px auto;
+  }
+
+  .lnd2-price-perk {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin: 0;
+  }
+
+  /* Botón CTA */
+  .lnd2-cta-btn {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #0a0a0a;
+    background: linear-gradient(90deg, #00ffc8 0%, #00c8ff 100%);
+    padding: 18px 52px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 0 40px rgba(0,255,200,0.4), 0 8px 32px rgba(0,0,0,0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lnd2-cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .lnd2-cta-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 60px rgba(0,255,200,0.55), 0 12px 44px rgba(0,0,0,0.5);
+    filter: brightness(1.05);
+  }
+
+  .lnd2-cta-btn:hover::before {
+    transform: translateX(100%);
+  }
+
+  .lnd2-cta-guarantee {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.38);
+    margin: 22px 0 0;
+    letter-spacing: 0.3px;
+  }
+
+  .lnd2-cta-guarantee span {
+    color: rgba(0,255,200,0.55);
+  }
+
+  /* ── Footer mínimo ── */
+  .lnd2-footer-bar {
+    border-top: 1px solid rgba(0,255,200,0.08);
+    padding: 28px 20px;
+    background: #0a0a0a;
+    text-align: center;
+  }
+
+  .lnd2-footer-bar p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin: 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .lnd2-section { padding: 72px 16px; }
+    .lnd2-cta { padding: 80px 16px 72px; }
+    .lnd2-grid-4 { grid-template-columns: 1fr; }
+    .lnd2-grid-3 { grid-template-columns: 1fr; }
+    .lnd2-pricing-wrap { flex-direction: column; align-items: center; }
+    .lnd2-price-card { width: 100%; max-width: 320px; }
+    .lnd2-cta-btn { padding: 16px 36px; font-size: 15px; }
+  }
+</style>
+
+<!-- ═══════════════════════════════════════════
+     SECCIÓN 4 — BENEFICIOS / QUÉ INCLUYE
+════════════════════════════════════════════ -->
+<section class="lnd2-section lnd2-benefits" id="beneficios">
+  <div class="lnd2-container">
+
+    <div class="lnd2-text-center">
+      <span class="lnd2-section-label">Acceso completo</span>
+      <h2 class="lnd2-section-title">¿Qué obtienes al <span>unirte?</span></h2>
+      <p class="lnd2-section-subtitle">
+        Todo lo que necesitas para invertir en cripto con estrategia, educación y una comunidad que te respalda.
+      </p>
+    </div>
+
+    <div class="lnd2-grid-4">
+
+      <div class="lnd2-benefit-card">
+        <span class="lnd2-benefit-icon">📊</span>
+        <h3 class="lnd2-benefit-title">Señales de Trading</h3>
+        <p class="lnd2-benefit-desc">
+          Recibe 4 señales semanales con entrada exacta, stop loss y take profit. Sin ambigüedades, listas para operar.
+        </p>
+      </div>
+
+      <div class="lnd2-benefit-card">
+        <span class="lnd2-benefit-icon">📺</span>
+        <h3 class="lnd2-benefit-title">Sesiones en Vivo</h3>
+        <p class="lnd2-benefit-desc">
+          Análisis de mercado en tiempo real cada semana con sesión de preguntas y respuestas para resolver tus dudas.
+        </p>
+      </div>
+
+      <div class="lnd2-benefit-card">
+        <span class="lnd2-benefit-icon">🧠</span>
+        <h3 class="lnd2-benefit-title">Educación Crypto</h3>
+        <p class="lnd2-benefit-desc">
+          Cursos de análisis técnico, análisis fundamental y gestión de riesgo. Aprende a tu ritmo desde cero.
+        </p>
+      </div>
+
+      <div class="lnd2-benefit-card">
+        <span class="lnd2-benefit-icon">💬</span>
+        <h3 class="lnd2-benefit-title">Comunidad Privada</h3>
+        <p class="lnd2-benefit-desc">
+          Accede al grupo en Skool con más de 600 inversores activos. Comparte ideas, resuelve dudas y crece junto a otros.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECCIÓN 5 — TESTIMONIOS
+════════════════════════════════════════════ -->
+<section class="lnd2-section lnd2-testimonials" id="testimonios">
+  <div class="lnd2-container">
+
+    <div class="lnd2-text-center">
+      <div class="lnd2-testi-divider"></div>
+      <span class="lnd2-section-label">Miembros reales</span>
+      <h2 class="lnd2-section-title">Lo que dicen <span>nuestros miembros</span></h2>
+      <p class="lnd2-section-subtitle">
+        Resultados de personas reales que decidieron tomar el control de sus finanzas.
+      </p>
+    </div>
+
+    <div class="lnd2-grid-3">
+
+      <!-- Testimonio 1 -->
+      <div class="lnd2-testi-card">
+        <span class="lnd2-quote-mark">"</span>
+        <div class="lnd2-stars">★★★★★</div>
+        <p class="lnd2-testi-text">
+          "Entré a la comunidad sin saber casi nada y en seis meses logré duplicar mi portafolio. Las señales de Adrian son claras y las sesiones en vivo me ayudaron a entender el contexto detrás de cada operación. Totalmente recomendado."
+        </p>
+        <div class="lnd2-testi-author">
+          <div class="lnd2-avatar">CM</div>
+          <div>
+            <p class="lnd2-author-name">Carlos M.</p>
+            <p class="lnd2-author-city">Bogotá, Colombia</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 2 -->
+      <div class="lnd2-testi-card">
+        <span class="lnd2-quote-mark">"</span>
+        <div class="lnd2-stars">★★★★★</div>
+        <p class="lnd2-testi-text">
+          "Empecé desde cero absoluto. No entendía nada de gráficas ni de wallets. Hoy invierto con confianza, gestiono mi riesgo y por primera vez siento que controlo mi dinero. La educación dentro de Crypto Pro Community es increíble."
+        </p>
+        <div class="lnd2-testi-author">
+          <div class="lnd2-avatar">VR</div>
+          <div>
+            <p class="lnd2-author-name">Valentina R.</p>
+            <p class="lnd2-author-city">Buenos Aires, Argentina</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 3 -->
+      <div class="lnd2-testi-card">
+        <span class="lnd2-quote-mark">"</span>
+        <div class="lnd2-stars">★★★★★</div>
+        <p class="lnd2-testi-text">
+          "Las señales cambiaron completamente mi forma de operar. Antes entraba por impulso y perdía constantemente. Ahora sigo el plan, respeto el stop loss y los resultados hablan solos. Llevar tres meses consecutivos en verde."
+        </p>
+        <div class="lnd2-testi-author">
+          <div class="lnd2-avatar">DF</div>
+          <div>
+            <p class="lnd2-author-name">Diego F.</p>
+            <p class="lnd2-author-city">Ciudad de México, México</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECCIÓN 6 — CTA FINAL
+════════════════════════════════════════════ -->
+<section class="lnd2-cta lnd2-text-center" id="unirse">
+  <div class="lnd2-container">
+
+    <span class="lnd2-section-label">Empieza hoy</span>
+
+    <h2 class="lnd2-cta-headline">
+      ¿Listo para empezar tu<br><span>camino en Crypto?</span>
+    </h2>
+
+    <span class="lnd2-headline-line"></span>
+
+    <p class="lnd2-cta-sub">
+      Únete a más de 600 inversores que ya están tomando decisiones inteligentes con su dinero. Tu próxima operación ganadora comienza aquí.
+    </p>
+
+    <!-- Cards de precio -->
+    <div class="lnd2-pricing-wrap">
+
+      <!-- Mensual -->
+      <div class="lnd2-price-card">
+        <p class="lnd2-price-plan">Mensual</p>
+        <p class="lnd2-price-amount"><sup>$</sup>29</p>
+        <p class="lnd2-price-period">por mes · cancela cuando quieras</p>
+        <div class="lnd2-price-sep"></div>
+        <p class="lnd2-price-perk">Acceso completo a todo</p>
+      </div>
+
+      <!-- Anual — destacado -->
+      <div class="lnd2-price-card lnd2-featured">
+        <span class="lnd2-price-badge">Ahorra 30%</span>
+        <p class="lnd2-price-plan">Anual</p>
+        <p class="lnd2-price-amount"><sup>$</sup>249</p>
+        <p class="lnd2-price-period">por año · equivale a $20.75/mes</p>
+        <div class="lnd2-price-sep"></div>
+        <p class="lnd2-price-perk">Acceso completo · mejor precio</p>
+      </div>
+
+    </div>
+
+    <!-- Botón principal -->
+    <a href="#" class="lnd2-cta-btn">Unirme ahora en Skool →</a>
+
+    <p class="lnd2-cta-guarantee">
+      <span>✓</span> Sin contratos. Cancela cuando quieras. <span>✓</span> Acceso inmediato.
+    </p>
+
+  </div>
+</section>

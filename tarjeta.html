@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: rgba(0, 255, 200, 0.3);
+    border-radius: 50%;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* Card */
+  .card-container {
+    position: relative;
+    z-index: 1;
+    perspective: 1000px;
+  }
+  .card {
+    width: 420px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    cursor: default;
+    border: 1px solid rgba(0, 255, 200, 0.1);
+    box-shadow:
+      0 0 40px rgba(0, 255, 200, 0.05),
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .card:hover {
+    transform: rotateY(3deg) rotateX(-2deg) scale(1.02);
+    box-shadow:
+      0 0 60px rgba(0, 255, 200, 0.1),
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Animated glow orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(0, 255, 200, 0.4), transparent);
+    top: -40px; right: -30px;
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.5), transparent);
+    bottom: -20px; left: -20px;
+    animation-delay: -4s;
+  }
+  .orb-3 {
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(0, 200, 255, 0.3), transparent);
+    top: 50%; left: 60%;
+    animation-delay: -2s;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(15px, -10px) scale(1.1); }
+    66% { transform: translate(-10px, 15px) scale(0.9); }
+  }
+
+  /* Grid pattern overlay */
+  .grid-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(0,255,200,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,200,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+
+  /* Scan line effect */
+  .scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,200,0.15), transparent);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100%; }
+  }
+
+  /* Content */
+  .name {
+    font-size: 36px;
+    font-weight: 900;
+    color: #00ffc8;
+    text-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fadeInUp 0.8s ease 0.1s both;
+  }
+
+  .role {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(0, 255, 200, 0.6);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.3), rgba(138, 43, 226, 0.3), transparent);
+    margin-bottom: 25px;
+    position: relative;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+  .divider::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    background: #00ffc8;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0,255,200,0.5);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .contact-item:nth-child(1) { animation-delay: 0.4s; }
+  .contact-item:nth-child(2) { animation-delay: 0.5s; }
+  .contact-item:nth-child(3) { animation-delay: 0.6s; }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(0, 255, 200, 0.08);
+    border: 1px solid rgba(0, 255, 200, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #00ffc8;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+  .contact-item:hover .contact-icon {
+    background: rgba(0, 255, 200, 0.15);
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.2);
+    transform: scale(1.1);
+  }
+
+  .contact-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  .contact-label {
+    font-size: 9px;
+    color: rgba(0, 255, 200, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  /* Bottom accent */
+  .bottom-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffc8, #8a2be2, #00c8ff, #00ffc8);
+    background-size: 300% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 0; }
+    100% { background-position: 300% 0; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hexagon decoration */
+  .hex {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    opacity: 0.08;
+    animation: rotate 20s linear infinite;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles background -->
+<div class="particles" id="particles"></div>
+
+<div class="card-container">
+  <div class="card" id="card">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanline"></div>
+
+    <div style="position: relative; z-index: 2;">
+      <div class="name">Adrian<br>Alvarez</div>
+      <div class="role">Analista Cripto</div>
+
+      <div class="divider"></div>
+
+      <div class="contact-item">
+        <div class="contact-icon">&#9993;</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-text">ingalvarez.sol@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">&#9671;</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-text">@adrian.alvarezl</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">&#9655;</div>
+        <div>
+          <div class="contact-label">YouTube</div>
+          <div class="contact-text">elingalvarez</div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="hex" viewBox="0 0 100 100">
+      <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="#00ffc8" stroke-width="2"/>
+      <polygon points="50,15 85,32 85,68 50,85 15,68 15,32" fill="none" stroke="#00ffc8" stroke-width="1"/>
+    </svg>
+
+    <div class="bottom-accent"></div>
+  </div>
+</div>
+
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (5 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+
+  // 3D tilt on mouse move
+  const card = document.getElementById('card');
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+  });
+</script>
+</body>
+</html>

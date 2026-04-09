@@ -1,0 +1,1037 @@
+<style>
+  /* ===== LANDING TOP - FRAGMENT STYLES ===== */
+  @keyframes lnd-float {
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.4; }
+    50% { transform: translateY(-20px) scale(1.1); opacity: 0.8; }
+  }
+  @keyframes lnd-float-delay {
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-30px) scale(1.2); opacity: 0.6; }
+  }
+  @keyframes lnd-pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,255,200,0.2), 0 0 40px rgba(0,255,200,0.05); }
+    50% { box-shadow: 0 0 40px rgba(0,255,200,0.5), 0 0 80px rgba(0,255,200,0.15); }
+  }
+  @keyframes lnd-fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lnd-fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes lnd-shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes lnd-spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes lnd-counter-grow {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes lnd-border-flow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes lnd-particle-drift {
+    0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-80vh) translateX(30px) scale(0.5); opacity: 0; }
+  }
+
+  /* ===== HERO SECTION ===== */
+  .lnd-hero {
+    position: relative;
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 80px 24px;
+  }
+
+  .lnd-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(0,255,200,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(138,43,226,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 80% 20%, rgba(0,200,255,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Particle dots via pseudo-elements + multiple box-shadows trick */
+  .lnd-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .lnd-particles span {
+    position: absolute;
+    border-radius: 50%;
+    background: #00ffc8;
+  }
+  .lnd-particles span:nth-child(1)  { width: 3px; height: 3px; left: 10%;  top: 80%; animation: lnd-particle-drift 8s ease-in infinite; animation-delay: 0s; }
+  .lnd-particles span:nth-child(2)  { width: 2px; height: 2px; left: 20%;  top: 90%; animation: lnd-particle-drift 10s ease-in infinite; animation-delay: 1s; }
+  .lnd-particles span:nth-child(3)  { width: 4px; height: 4px; left: 35%;  top: 85%; animation: lnd-particle-drift 7s ease-in infinite; animation-delay: 2s; }
+  .lnd-particles span:nth-child(4)  { width: 2px; height: 2px; left: 50%;  top: 92%; animation: lnd-particle-drift 12s ease-in infinite; animation-delay: 0.5s; }
+  .lnd-particles span:nth-child(5)  { width: 3px; height: 3px; left: 65%;  top: 88%; animation: lnd-particle-drift 9s ease-in infinite; animation-delay: 3s; }
+  .lnd-particles span:nth-child(6)  { width: 2px; height: 2px; left: 75%;  top: 82%; animation: lnd-particle-drift 11s ease-in infinite; animation-delay: 1.5s; }
+  .lnd-particles span:nth-child(7)  { width: 3px; height: 3px; left: 88%;  top: 90%; animation: lnd-particle-drift 8.5s ease-in infinite; animation-delay: 4s; }
+  .lnd-particles span:nth-child(8)  { width: 2px; height: 2px; left: 5%;   top: 75%; animation: lnd-particle-drift 13s ease-in infinite; animation-delay: 2.5s; }
+  .lnd-particles span:nth-child(9)  { width: 4px; height: 4px; left: 55%;  top: 78%; animation: lnd-particle-drift 6s ease-in infinite; animation-delay: 0.8s; }
+  .lnd-particles span:nth-child(10) { width: 2px; height: 2px; left: 42%;  top: 95%; animation: lnd-particle-drift 14s ease-in infinite; animation-delay: 3.5s; }
+  .lnd-particles span:nth-child(11) { width: 3px; height: 3px; left: 92%;  top: 70%; animation: lnd-particle-drift 9.5s ease-in infinite; animation-delay: 1.2s; background: #00c8ff; }
+  .lnd-particles span:nth-child(12) { width: 2px; height: 2px; left: 28%;  top: 72%; animation: lnd-particle-drift 10.5s ease-in infinite; animation-delay: 5s; background: #8a2be2; }
+
+  /* Floating orbs */
+  .lnd-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .lnd-orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(0,255,200,0.04);
+    top: -100px; left: -100px;
+    animation: lnd-float 12s ease-in-out infinite;
+  }
+  .lnd-orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(138,43,226,0.06);
+    bottom: -80px; right: -80px;
+    animation: lnd-float-delay 15s ease-in-out infinite;
+  }
+  .lnd-orb-3 {
+    width: 200px; height: 200px;
+    background: rgba(0,200,255,0.05);
+    top: 30%; right: 10%;
+    animation: lnd-float 10s ease-in-out infinite 3s;
+  }
+
+  .lnd-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    animation: lnd-fadeInUp 1s ease both;
+  }
+
+  .lnd-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,200,0.08);
+    border: 1px solid rgba(0,255,200,0.2);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00ffc8;
+    margin-bottom: 32px;
+    animation: lnd-fadeIn 1s ease 0.3s both;
+  }
+  .lnd-hero-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #00ffc8;
+    animation: lnd-pulse-glow 2s ease-in-out infinite;
+    box-shadow: 0 0 6px #00ffc8;
+  }
+
+  .lnd-hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+    animation: lnd-fadeInUp 1s ease 0.2s both;
+  }
+  .lnd-hero-title .lnd-teal {
+    color: #00ffc8;
+    position: relative;
+    display: inline-block;
+  }
+  .lnd-hero-title .lnd-teal::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffc8, #00c8ff);
+    border-radius: 2px;
+    animation: lnd-shimmer 3s linear infinite;
+    background-size: 200% auto;
+  }
+  .lnd-hero-title .lnd-gradient-text {
+    background: linear-gradient(135deg, #00ffc8 0%, #00c8ff 50%, #8a2be2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: lnd-shimmer 5s linear infinite;
+  }
+
+  .lnd-hero-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    animation: lnd-fadeInUp 1s ease 0.4s both;
+  }
+
+  .lnd-hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: lnd-fadeInUp 1s ease 0.6s both;
+  }
+
+  .lnd-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #00ffc8 0%, #00c8ff 100%);
+    color: #0a0a0a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 30px rgba(0,255,200,0.35), 0 8px 30px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .lnd-btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .lnd-btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 50px rgba(0,255,200,0.55), 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .lnd-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #00ffc8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 14px 34px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(0,255,200,0.5);
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    backdrop-filter: blur(10px);
+  }
+  .lnd-btn-outline:hover {
+    transform: translateY(-3px);
+    background: rgba(0,255,200,0.08);
+    border-color: #00ffc8;
+    box-shadow: 0 0 25px rgba(0,255,200,0.2);
+  }
+
+  .lnd-hero-scroll {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: lnd-fadeIn 1s ease 1.2s both;
+  }
+  .lnd-hero-scroll span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .lnd-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(0,255,200,0.6), transparent);
+    animation: lnd-float 2s ease-in-out infinite;
+  }
+
+  /* ===== STATS SECTION ===== */
+  .lnd-stats {
+    position: relative;
+    background: linear-gradient(180deg, #0a0a0a 0%, #0d0d14 40%, #0f0c1f 100%);
+    padding: 100px 24px;
+    overflow: hidden;
+  }
+  .lnd-stats::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,200,0.3), rgba(138,43,226,0.3), transparent);
+  }
+  .lnd-stats::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,200,0.15), transparent);
+  }
+  .lnd-stats-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .lnd-stats-bg-orb-1 {
+    width: 600px; height: 300px;
+    background: rgba(0,255,200,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .lnd-stats-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .lnd-stats-label {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #00ffc8;
+    margin-bottom: 56px;
+    opacity: 0.8;
+    animation: lnd-fadeIn 0.8s ease both;
+  }
+
+  .lnd-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(0,255,200,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(15,12,41,0.8) 0%, rgba(48,43,99,0.4) 50%, rgba(36,36,62,0.8) 100%);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 40px rgba(0,255,200,0.05), 0 20px 60px rgba(0,0,0,0.5);
+    animation: lnd-fadeInUp 0.8s ease 0.2s both;
+  }
+
+  .lnd-stat-item {
+    padding: 52px 32px;
+    text-align: center;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .lnd-stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20%; right: 0;
+    width: 1px;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(0,255,200,0.2), transparent);
+  }
+  .lnd-stat-item:hover {
+    background: rgba(0,255,200,0.03);
+  }
+  .lnd-stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    display: block;
+    opacity: 0.7;
+  }
+  .lnd-stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 900;
+    color: #00ffc8;
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+    animation: lnd-counter-grow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    text-shadow: 0 0 30px rgba(0,255,200,0.4);
+  }
+  .lnd-stat-item:nth-child(2) .lnd-stat-number { color: #00c8ff; text-shadow: 0 0 30px rgba(0,200,255,0.4); }
+  .lnd-stat-item:nth-child(3) .lnd-stat-number { color: #00ffc8; }
+  .lnd-stat-item:nth-child(4) .lnd-stat-number { color: #a06bff; text-shadow: 0 0 30px rgba(138,43,226,0.5); }
+
+  .lnd-stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .lnd-stat-sublabel {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== ABOUT SECTION ===== */
+  .lnd-about {
+    position: relative;
+    background: #0a0a0a;
+    padding: 120px 24px;
+    overflow: hidden;
+  }
+  .lnd-about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 80% 50%, rgba(138,43,226,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 50%, rgba(0,255,200,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .lnd-about-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,200,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,200,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .lnd-about-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .lnd-about-section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #00ffc8;
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+  .lnd-about-section-tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: linear-gradient(90deg, #00ffc8, transparent);
+  }
+
+  .lnd-about-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.15;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .lnd-about-title span {
+    color: #00ffc8;
+  }
+
+  .lnd-about-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin: 0 0 32px;
+  }
+
+  .lnd-about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .lnd-about-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .lnd-about-highlight-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(0,255,200,0.1);
+    border: 1px solid rgba(0,255,200,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+  .lnd-about-highlight-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    padding-top: 6px;
+  }
+  .lnd-about-highlight-text strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .lnd-about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lnd-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(0,255,200,0.25);
+    background: rgba(0,255,200,0.06);
+    color: rgba(0,255,200,0.9);
+    transition: all 0.2s ease;
+  }
+  .lnd-tag:hover {
+    background: rgba(0,255,200,0.12);
+    border-color: rgba(0,255,200,0.5);
+    transform: translateY(-1px);
+  }
+  .lnd-tag.lnd-tag-purple {
+    border-color: rgba(138,43,226,0.3);
+    background: rgba(138,43,226,0.07);
+    color: rgba(160,107,255,0.9);
+  }
+  .lnd-tag.lnd-tag-blue {
+    border-color: rgba(0,200,255,0.3);
+    background: rgba(0,200,255,0.06);
+    color: rgba(0,200,255,0.9);
+  }
+
+  /* --- Profile Card (right column) --- */
+  .lnd-profile-card-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .lnd-profile-card-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(ellipse at center, rgba(0,255,200,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .lnd-profile-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 24px;
+    padding: 40px 36px 36px;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border: 1px solid rgba(0,255,200,0.15);
+    box-shadow: 0 0 40px rgba(0,255,200,0.05), 0 20px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .lnd-profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ffc8, #8a2be2, #00c8ff, transparent);
+    background-size: 200% auto;
+    animation: lnd-border-flow 4s linear infinite;
+  }
+  .lnd-profile-card::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(138,43,226,0.1);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+
+  .lnd-card-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ffc8 0%, #00c8ff 50%, #8a2be2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #0a0a0a;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0,255,200,0.35);
+    letter-spacing: -0.03em;
+  }
+
+  .lnd-card-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .lnd-card-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #00ffc8;
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+  .lnd-card-role::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ffc8;
+    box-shadow: 0 0 8px #00ffc8;
+  }
+
+  .lnd-card-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0,255,200,0.3), rgba(138,43,226,0.3), transparent);
+    margin-bottom: 28px;
+  }
+
+  .lnd-card-stats-mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .lnd-card-stat-mini {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,255,200,0.08);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .lnd-card-stat-mini-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #00ffc8;
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 15px rgba(0,255,200,0.3);
+  }
+  .lnd-card-stat-mini:nth-child(2) .lnd-card-stat-mini-num { color: #00c8ff; text-shadow: 0 0 15px rgba(0,200,255,0.3); }
+  .lnd-card-stat-mini:nth-child(3) .lnd-card-stat-mini-num { color: #a06bff; text-shadow: 0 0 15px rgba(138,43,226,0.4); }
+  .lnd-card-stat-mini:nth-child(4) .lnd-card-stat-mini-num { color: #00ffc8; }
+
+  .lnd-card-stat-mini-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .lnd-card-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lnd-card-skill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lnd-card-skill-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    width: 110px;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .lnd-card-skill-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .lnd-card-skill-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #00ffc8, #00c8ff);
+    box-shadow: 0 0 6px rgba(0,255,200,0.5);
+    transition: width 1.5s ease;
+  }
+  .lnd-card-skill-fill.lnd-purple {
+    background: linear-gradient(90deg, #8a2be2, #a06bff);
+    box-shadow: 0 0 6px rgba(138,43,226,0.5);
+  }
+  .lnd-card-skill-fill.lnd-blue {
+    background: linear-gradient(90deg, #00c8ff, #00ffc8);
+    box-shadow: 0 0 6px rgba(0,200,255,0.5);
+  }
+  .lnd-card-skill-pct {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #00ffc8;
+    width: 30px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .lnd-card-since {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lnd-card-since-icon {
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+  .lnd-card-since-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+  .lnd-card-since-text strong {
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .lnd-stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      border-radius: 16px;
+    }
+    .lnd-stat-item:nth-child(1)::after,
+    .lnd-stat-item:nth-child(3)::after { display: none; }
+    .lnd-stat-item:nth-child(2)::after {
+      display: block;
+      top: auto; bottom: 0; right: 20%; left: 20%;
+      width: 60%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0,255,200,0.2), transparent);
+      top: 100%;
+    }
+    .lnd-about-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .lnd-profile-card-wrap {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lnd-hero { padding: 60px 20px; min-height: 90vh; }
+    .lnd-stats { padding: 70px 20px; }
+    .lnd-about { padding: 80px 20px; }
+    .lnd-stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .lnd-stat-item { padding: 36px 20px; }
+    .lnd-stat-item:nth-child(1)::after,
+    .lnd-stat-item:nth-child(3)::after { display: none; }
+    .lnd-about-inner { gap: 40px; }
+    .lnd-profile-card { padding: 32px 24px 28px; }
+    .lnd-card-stats-mini { grid-template-columns: 1fr 1fr; }
+    .lnd-hero-cta { gap: 12px; }
+    .lnd-btn-primary, .lnd-btn-outline { padding: 14px 26px; font-size: 0.88rem; }
+  }
+</style>
+
+<!-- ==============================
+     SECTION 1: HERO
+     ============================== -->
+<section class="lnd-hero">
+  <div class="lnd-orb lnd-orb-1"></div>
+  <div class="lnd-orb lnd-orb-2"></div>
+  <div class="lnd-orb lnd-orb-3"></div>
+
+  <div class="lnd-particles" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="lnd-hero-inner">
+    <div class="lnd-hero-badge">
+      <span class="lnd-hero-badge-dot"></span>
+      Comunidad activa · 600+ miembros
+    </div>
+
+    <h1 class="lnd-hero-title">
+      Domina el mercado crypto<br>
+      <span class="lnd-gradient-text">como los profesionales</span>
+    </h1>
+
+    <p class="lnd-hero-sub">
+      Análisis técnico, fundamental y on-chain al alcance de todos. Aprende de la mano de
+      <strong style="color: rgba(255,255,255,0.85); font-weight: 600;">Adrian Alvarez</strong>,
+      Analista Cripto con 5 años de experiencia operando en los mercados digitales.
+    </p>
+
+    <div class="lnd-hero-cta">
+      <a href="#comunidad" class="lnd-btn-primary">
+        Únete a la comunidad &#8594;
+      </a>
+      <a href="#sobre-adrian" class="lnd-btn-outline">
+        Ver más
+      </a>
+    </div>
+
+    <div class="lnd-hero-scroll" aria-hidden="true">
+      <div class="lnd-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     SECTION 2: STATS / NÚMEROS
+     ============================== -->
+<section class="lnd-stats" id="resultados">
+  <div class="lnd-stats-bg-orb lnd-stats-bg-orb-1"></div>
+
+  <div class="lnd-stats-inner">
+    <p class="lnd-stats-label">Resultados que hablan por sí solos</p>
+
+    <div class="lnd-stats-grid">
+
+      <div class="lnd-stat-item">
+        <span class="lnd-stat-icon">&#128101;</span>
+        <div class="lnd-stat-number">600+</div>
+        <div class="lnd-stat-label">Miembros activos</div>
+        <div class="lnd-stat-sublabel">en la comunidad Skool</div>
+      </div>
+
+      <div class="lnd-stat-item">
+        <span class="lnd-stat-icon">&#128200;</span>
+        <div class="lnd-stat-number">+142%</div>
+        <div class="lnd-stat-label">ROI promedio</div>
+        <div class="lnd-stat-sublabel">resultados 2025</div>
+      </div>
+
+      <div class="lnd-stat-item">
+        <span class="lnd-stat-icon">&#128268;</span>
+        <div class="lnd-stat-number">4x</div>
+        <div class="lnd-stat-label">Señales semanales</div>
+        <div class="lnd-stat-sublabel">trading en tiempo real</div>
+      </div>
+
+      <div class="lnd-stat-item">
+        <span class="lnd-stat-icon">&#127919;</span>
+        <div class="lnd-stat-number">92%</div>
+        <div class="lnd-stat-label">Precisión de análisis</div>
+        <div class="lnd-stat-sublabel">tasa de acierto histórica</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     SECTION 3: ABOUT / SOBRE ADRIAN
+     ============================== -->
+<section class="lnd-about" id="sobre-adrian">
+  <div class="lnd-about-grid-bg" aria-hidden="true"></div>
+
+  <div class="lnd-about-inner">
+
+    <!-- Left: Text column -->
+    <div class="lnd-about-text-col">
+      <p class="lnd-about-section-tag">Sobre Adrian</p>
+
+      <h2 class="lnd-about-title">
+        El analista detrás<br>de los <span>resultados</span>
+      </h2>
+
+      <p class="lnd-about-text">
+        Adrian Alvarez lleva operando en los mercados crypto desde 2019, antes del boom de las DeFi y el ciclo alcista de 2021.
+        Con más de 5 años de experiencia, ha desarrollado un sistema propio que combina análisis técnico avanzado, datos on-chain
+        y fundamentos del proyecto para identificar oportunidades de alta convicción.
+      </p>
+
+      <div class="lnd-about-highlights">
+        <div class="lnd-about-highlight-item">
+          <div class="lnd-about-highlight-icon">&#128202;</div>
+          <p class="lnd-about-highlight-text">
+            <strong>Análisis técnico y on-chain:</strong> lectura de métricas de blockchain en tiempo real para anticipar movimientos antes que el mercado.
+          </p>
+        </div>
+        <div class="lnd-about-highlight-item">
+          <div class="lnd-about-highlight-icon">&#9881;&#65039;</div>
+          <p class="lnd-about-highlight-text">
+            <strong>Sistema de señales probado:</strong> 4 alertas semanales con entrada, objetivo y stop loss definidos, con 92% de precisión histórica.
+          </p>
+        </div>
+        <div class="lnd-about-highlight-item">
+          <div class="lnd-about-highlight-icon">&#127891;</div>
+          <p class="lnd-about-highlight-text">
+            <strong>Comunidad educativa:</strong> más de 600 miembros aprendiendo a invertir con criterio y gestión de riesgo profesional.
+          </p>
+        </div>
+      </div>
+
+      <div class="lnd-about-tags">
+        <span class="lnd-tag">Análisis Técnico</span>
+        <span class="lnd-tag">On-Chain</span>
+        <span class="lnd-tag lnd-tag-blue">DeFi</span>
+        <span class="lnd-tag lnd-tag-purple">Altcoins</span>
+        <span class="lnd-tag">Bitcoin</span>
+        <span class="lnd-tag lnd-tag-blue">Trading</span>
+        <span class="lnd-tag lnd-tag-purple">Gestión de Riesgo</span>
+      </div>
+    </div>
+
+    <!-- Right: Profile card -->
+    <div class="lnd-profile-card-wrap">
+      <div class="lnd-profile-card-glow" aria-hidden="true"></div>
+
+      <div class="lnd-profile-card">
+        <div class="lnd-card-avatar">AA</div>
+
+        <div class="lnd-card-name">Adrian Alvarez</div>
+        <div class="lnd-card-role">Analista Cripto</div>
+
+        <div class="lnd-card-stats-mini">
+          <div class="lnd-card-stat-mini">
+            <div class="lnd-card-stat-mini-num">5+</div>
+            <div class="lnd-card-stat-mini-label">años exp.</div>
+          </div>
+          <div class="lnd-card-stat-mini">
+            <div class="lnd-card-stat-mini-num">600+</div>
+            <div class="lnd-card-stat-mini-label">miembros</div>
+          </div>
+          <div class="lnd-card-stat-mini">
+            <div class="lnd-card-stat-mini-num">+142%</div>
+            <div class="lnd-card-stat-mini-label">ROI 2025</div>
+          </div>
+          <div class="lnd-card-stat-mini">
+            <div class="lnd-card-stat-mini-num">92%</div>
+            <div class="lnd-card-stat-mini-label">precisión</div>
+          </div>
+        </div>
+
+        <div class="lnd-card-divider"></div>
+
+        <div class="lnd-card-skills">
+          <div class="lnd-card-skill">
+            <span class="lnd-card-skill-label">Análisis Técnico</span>
+            <div class="lnd-card-skill-bar">
+              <div class="lnd-card-skill-fill" style="width: 95%;"></div>
+            </div>
+            <span class="lnd-card-skill-pct" style="color:#00ffc8;">95%</span>
+          </div>
+          <div class="lnd-card-skill">
+            <span class="lnd-card-skill-label">On-Chain</span>
+            <div class="lnd-card-skill-bar">
+              <div class="lnd-card-skill-fill lnd-blue" style="width: 90%;"></div>
+            </div>
+            <span class="lnd-card-skill-pct" style="color:#00c8ff;">90%</span>
+          </div>
+          <div class="lnd-card-skill">
+            <span class="lnd-card-skill-label">DeFi / Altcoins</span>
+            <div class="lnd-card-skill-bar">
+              <div class="lnd-card-skill-fill lnd-purple" style="width: 88%;"></div>
+            </div>
+            <span class="lnd-card-skill-pct" style="color:#a06bff;">88%</span>
+          </div>
+          <div class="lnd-card-skill">
+            <span class="lnd-card-skill-label">Fund. Analysis</span>
+            <div class="lnd-card-skill-bar">
+              <div class="lnd-card-skill-fill" style="width: 85%;"></div>
+            </div>
+            <span class="lnd-card-skill-pct" style="color:#00ffc8;">85%</span>
+          </div>
+        </div>
+
+        <div class="lnd-card-since">
+          <span class="lnd-card-since-icon">&#128197;</span>
+          <p class="lnd-card-since-text">Operando en crypto desde <strong>2019</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
